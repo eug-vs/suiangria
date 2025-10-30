@@ -1,0 +1,55 @@
+diff --git a/package.json b/package.json
+index 1fc3f7e..439f1f8 100644
+--- a/package.json
++++ b/package.json
+@@ -49,14 +49,14 @@
+   },
+   "scripts": {
+     "artifacts": "napi artifacts",
+-    "build:test": "yarn build:rust && jest",
++    "build:test": "pnpm build:rust && jest",
+     "test": "jest",
+-    "test:debug": "yarn build:debug && jest",
+-    "build:all": "yarn build:rust && yarn build:ts",
++    "test:debug": "pnpm build:debug && jest",
++    "build:all": "pnpm build:rust && pnpm build:ts",
+     "build:rust": "napi build --platform --release",
+-    "build": "yarn build:rust",
++    "build": "pnpm build:rust",
+     "build:ts": "tsc",
+-    "build:debug": "napi build --platform && yarn format:prettier",
++    "build:debug": "napi build --platform && pnpm format:prettier",
+     "format": "run-p format:prettier format:rs format:toml",
+     "format:prettier": "prettier . -w",
+     "format:toml": "taplo format",
+@@ -118,5 +118,5 @@
+     "singleQuote": true,
+     "arrowParens": "always"
+   },
+-  "packageManager": "yarn@4.9.2"
++  "packageManager": "pnpm@4.9.2"
+ }
+diff --git a/src/ts/package.ts b/src/ts/package.ts
+index 23795e6..d3e5809 100644
+--- a/src/ts/package.ts
++++ b/src/ts/package.ts
+@@ -1,5 +1,6 @@
+ import { execSync } from 'child_process';
+ import { SandboxClient } from './client';
++import { SuiTransactionBlockResponse } from '@mysten/sui/client';
+ 
+ interface BuildOutput {
+   modules: string[];
+@@ -7,7 +8,11 @@ interface BuildOutput {
+   digest: string;
+ }
+ 
+-export function publishPackage(sandbox: SandboxClient, movePackageSrcDir: string, owner: string) {
++export function publishPackage(
++  sandbox: SandboxClient,
++  movePackageSrcDir: string,
++  owner: string,
++): SuiTransactionBlockResponse {
+   const buildOutput = compileMovePackage(movePackageSrcDir);
+   const moduleBytes = extractModuleBytes(buildOutput);
+   const dependencyIds = extractDependencyIds(buildOutput);

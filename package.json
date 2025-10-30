@@ -49,14 +49,14 @@
   },
   "scripts": {
     "artifacts": "napi artifacts",
-    "build:test": "yarn build:rust && jest",
+    "build:test": "pnpm build:rust && jest",
     "test": "jest",
-    "test:debug": "yarn build:debug && jest",
-    "build:all": "yarn build:rust && yarn build:ts",
+    "test:debug": "pnpm build:debug && jest",
+    "build:all": "pnpm build:rust && pnpm build:ts",
     "build:rust": "napi build --platform --release",
-    "build": "yarn build:rust",
+    "build": "pnpm build:rust",
     "build:ts": "tsc",
-    "build:debug": "napi build --platform && yarn format:prettier",
+    "build:debug": "napi build --platform && pnpm format:prettier",
     "format": "run-p format:prettier format:rs format:toml",
     "format:prettier": "prettier . -w",
     "format:toml": "taplo format",
@@ -64,11 +64,10 @@
     "lint": "oxlint .",
     "prepublishOnly": "napi prepublish -t npm",
     "version": "napi version",
-    "prepare": "husky",
     "preversion": "napi build --platform && git add .",
     "build:ts:watch": "tsc --watch",
     "clean": "rm -rf dist *.node",
-    "postinstall": "npm run build:ts"
+    "postinstall": "pnpm run build:ts"
   },
   "dependencies": {
     "@mysten/bcs": "^1.6.2"
@@ -118,5 +117,5 @@
     "singleQuote": true,
     "arrowParens": "always"
   },
-  "packageManager": "yarn@4.9.2"
+  "packageManager": "pnpm@10.10.0+sha512.d615db246fe70f25dcfea6d8d73dee782ce23e2245e3c4f6f888249fb568149318637dca73c2c5c8ef2a4ca0d5657fb9567188bfab47f566d1ee6ce987815c39"
 }

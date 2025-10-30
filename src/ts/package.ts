@@ -1,5 +1,6 @@
 import { execSync } from 'child_process';
 import { SandboxClient } from './client';
+import { SuiTransactionBlockResponse } from '@mysten/sui/client';
 
 interface BuildOutput {
   modules: string[];
@@ -7,7 +8,11 @@ interface BuildOutput {
   digest: string;
 }
 
-export function publishPackage(sandbox: SandboxClient, movePackageSrcDir: string, owner: string) {
+export function publishPackage(
+  sandbox: SandboxClient,
+  movePackageSrcDir: string,
+  owner: string,
+): SuiTransactionBlockResponse {
   const buildOutput = compileMovePackage(movePackageSrcDir);
   const moduleBytes = extractModuleBytes(buildOutput);
   const dependencyIds = extractDependencyIds(buildOutput);
